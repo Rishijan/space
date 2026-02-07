@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Valentine's Journey ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--pink:#ffd6e7;--red:#ff4d6d;--dark:#c9184a;--white:#fff;--gold:#ffd700}
+body{font-family:Poppins,sans-serif;background:linear-gradient(#fff5f7,#ffe8f0);color:#5a3d5c;min-height:100vh;overflow-x:hidden}
+.cursive{font-family:'Dancing Script',cursive}
+#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.heart{position:absolute;background:var(--red);width:12px;height:12px;opacity:.7}
+.heart:before,.heart:after{content:"";background:var(--red);border-radius:50%;width:12px;height:12px;position:absolute}
+.heart:before{top:-6px;left:0}
+.heart:after{left:6px;top:0}
+.container{width:100%;min-height:100vh;padding:15px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.step{display:none;width:95%;max-width:500px;padding:25px 20px;background:rgba(255,255,255,.95);border-radius:20px;box-shadow:0 10px 30px rgba(255,77,109,.15);position:relative;margin:10px 0;animation:fade .6s}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.step.active{display:block}
+.step:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--pink),var(--dark),var(--pink))}
+.num{position:absolute;top:15px;right:15px;width:35px;height:35px;background:var(--dark);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.icon{font-size:2.8rem;color:var(--dark);margin-bottom:15px;animation:beat 1.5s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}5%{transform:scale(1.05)}15%{transform:scale(1.1)}}
+.title{font-size:2rem;color:var(--dark);margin-bottom:15px;line-height:1.2;text-align:center}
+.msg{font-size:1rem;line-height:1.6;color:#5a3d5c;margin-bottom:25px;text-align:center}
+.q{font-size:1.5rem;color:var(--dark);margin:25px 0;line-height:1.4;text-align:center}
+.btns{display:flex;flex-direction:column;gap:15px;margin-top:25px;width:100%;align-items:center}
+.btn{padding:16px 30px;font-size:1.3rem;border-radius:50px;cursor:pointer;transition:.3s;border:none;font-weight:600;box-shadow:0 6px 15px rgba(255,77,109,.15);display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:300px;min-height:55px}
+.yes{background:linear-gradient(#4CAF50,#45a049);color:white}
+.no{background:linear-gradient(#F44336,#d32f2f);color:white;position:relative}
+.yes:active{transform:translateY(-3px) scale(.98)}
+#step1 .no{transition:.2s}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(var(--pink),var(--dark));z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.6s}
+.overlay.active{opacity:1;pointer-events:all}
+.overlay div{text-align:center;color:white;padding:20px}
+.overlay .icon{font-size:5rem;margin-bottom:20px}
+.overlay .cursive{font-size:2rem;line-height:1.3}
+.letter{width:100%;background:linear-gradient(#fff9fb,#ffeef4);border-radius:15px;padding:25px 20px;margin:20px 0;border:2px solid var(--pink);box-shadow:0 8px 20px rgba(0,0,0,.08);position:relative}
+.letter:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--pink),var(--dark),var(--pink))}
+.letter h2{font-size:1.8rem;color:var(--dark);margin-bottom:8px;text-align:center}
+.date{font-size:.95rem;color:var(--dark);font-style:italic;text-align:center}
+.content{font-size:1.05rem;line-height:1.7;color:#5a3d5c;margin-bottom:25px;font-family:'Dancing Script',cursive;text-align:left;white-space:pre-line}
+.sign{text-align:right;font-family:'Dancing Script',cursive;font-size:1.6rem;color:var(--dark);margin-top:25px}
+.music{position:fixed;bottom:20px;right:20px;width:55px;height:55px;border-radius:50%;background:linear-gradient(var(--red),var(--dark));color:white;border:none;font-size:1.3rem;cursor:pointer;box-shadow:0 5px 15px rgba(255,77,109,.3);display:flex;align-items:center;justify-content:center;z-index:100}
+.music:active{transform:scale(.95)}
+.explode{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:998;display:none}
+.explode div{position:absolute;font-size:1.5rem;color:var(--dark);opacity:0}
+footer{text-align:center;padding:20px 15px;color:var(--dark);font-size:.85rem;margin-top:20px}
+.heart-emoji{color:var(--dark);animation:beat 1.5s infinite}
+@media(min-width:768px){.btns{flex-direction:row;justify-content:center;gap:25px}.btn{width:auto;min-width:200px;padding:18px 40px}.content{font-size:1.2rem}.overlay .cursive{font-size:2.5rem}.overlay .icon{font-size:6rem}}
+@media(min-width:1024px){.step{padding:45px 40px}.title{font-size:3rem}.q{font-size:2rem}.btn{padding:20px 50px;font-size:1.4rem}.overlay .cursive{font-size:3rem}.overlay .icon{font-size:7rem}}
+</style></head>
+<body>
+<div id="bg"></div>
+<div class="explode" id="explode"></div>
+<div class="overlay" id="overlay"><div><div class="icon">❤️</div><div class="cursive">My heart is filled with joy!</div></div></div>
+<button class="music" id="music"><i class="fas fa-music"></i></button>
+<div class="container">
+<div id="step1" class="step active"><div class="num">1</div><div class="icon">❤️</div><h1 class="title cursive">My Dearest Bchuu,</h1><p class="msg">From the moment we met, you've brought so much light into my life. Every day with you feels like a beautiful dream.</p><div class="q cursive">Will You Be My Valentine?</div><div class="btns"><button id="yes1" class="btn yes"><i class="fas fa-heart"></i> Yes, I will!</button><button id="no1" class="btn no"><i class="fas fa-times"></i> No</button></div><p style="margin-top:20px;font-style:italic;color:var(--dark);text-align:center">Choose with your heart ❤️</p></div>
+<div id="step2" class="step"><div class="num">2</div><div class="icon">🌸</div><h1 class="title cursive">You Said Yes!</h1><p class="msg">My heart skipped a beat when you clicked "Yes"! You've made me the happiest person in the world.</p><p class="msg" style="font-style:italic;color:var(--dark)">You're not just my love, you're my peace, my joy, my everything.</p><div class="q cursive">Will you be my karma?</div><p class="msg" style="margin-bottom:15px">My beautiful destiny, my soul's counterpart...</p><div class="btns"><button id="yes2" class="btn yes"><i class="fas fa-star"></i> Yes, Forever!</button><button class="btn no" style="opacity:.5;cursor:not-allowed" disabled><i class="fas fa-times"></i> No</button></div></div>
+<div id="step3" class="step"><div class="num">3</div><div class="icon">🌹</div><h1 class="title cursive">My Beautiful Karma</h1><p class="msg">You are my destiny, my beautiful karma that brought balance and love into my life.</p><div style="margin:25px 0;text-align:center;font-size:2.5rem;color:var(--dark)">🌹 ❤️ 🌹</div><p class="msg">You've filled my life with colors I never knew existed. You are my greatest blessing.</p><div class="q cursive">Click on yes and something special is for you there ❤️</div><div class="btns"><button id="yes3" class="btn yes"><i class="fas fa-gift"></i> Yes, Show Me!</button></div></div>
+<div id="step4" class="step"><div class="num">4</div><div class="icon">💌</div><h1 class="title cursive">My Love Letter to You</h1><p class="msg" style="margin-bottom:25px">This is my heart, written in words, for you and only you.</p><div class="letter"><div><h2 class="cursive">My Dearest Bchuu, ❤️</h2><div class="date">Our Journey Began: 17 Sept, 2025</div></div><div class="content">Honestly, whenever I am with you, every moment feels special. Whenever we meet and spend time together, it feels really good, and we have so much fun.
+
+But if I had to choose one of the best memories that has always been special with you, it would be the time when we went on that trip together. We enjoyed so much there and stayed together the whole time — that is one of my most special memories with you.
+
+But I don't want this to be just a memory in my life. I want us to always stay together and keep creating these special memories forever.</div><div class="sign cursive">Forever Yours,
+Chinnuu
+Committed on 17 Sept, 2025 ❤️</div></div><p class="msg" style="font-style:italic;color:var(--dark)">I will love you today, tomorrow, and always. ❤️</p></div>
+</div>
+<footer><p>Made with <span class="heart-emoji">❤️</span> for my Bchuu</p><p>This Valentine's journey is a gift from Chinnuu's heart</p></footer>
+<audio id="audio" loop><source src="#" type="audio/mpeg"></audio>
+<script>
+const bg=document.getElementById('bg'),exp=document.getElementById('explode'),ov=document.getElementById('overlay'),music=document.getElementById('music'),step1=document.getElementById('step1'),step2=document.getElementById('step2'),step3=document.getElementById('step3'),step4=document.getElementById('step4'),yes1=document.getElementById('yes1'),no1=document.getElementById('no1'),yes2=document.getElementById('yes2'),yes3=document.getElementById('yes3'),audio=document.getElementById('audio');
+let playing=0;
+function hearts(){for(let i=0;i<25;i++){let h=document.createElement('div');h.className='heart';h.style.width=h.style.height='12px';h.style.left=Math.random()*100+'vw';h.style.top=Math.random()*100+'vh';h.style.animation=`f ${Math.random()*20+15}s ${Math.random()*5}s infinite`;let s=document.createElement('style');s.textContent=`@keyframes f{0%,100%{transform:translate(0,0)}50%{transform:translate(${Math.random()*40-20}px,${Math.random()*40-20}px)}}`;document.head.appendChild(s);bg.appendChild(h)}}
+function roses(){for(let i=0;i<10;i++){let r=document.createElement('div');r.innerHTML='🌹';r.style.cssText=`position:absolute;font-size:${Math.random()*1+1.2}rem;color:#ff4d8d;left:${Math.random()*100}vw;top:-30px;animation:r ${Math.random()*12+10}s ${Math.random()*3}s infinite`;let s=document.createElement('style');s.textContent=`@keyframes r{0%{opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(${Math.random()*80-40}px,100vh);opacity:0}}`;document.head.appendChild(s);bg.appendChild(r)}}
+function explode(){exp.innerHTML='';exp.style.display='block';for(let i=0;i<30;i++){let h=document.createElement('div');h.innerHTML='❤️';h.style.cssText=`font-size:${Math.random()*1.2+.8}rem;left:50%;top:50%;animation:e ${Math.random()*1+.5}s ${Math.random()*.5}s forwards`;let a=Math.random()*Math.PI*2,d=Math.random()*300+100;let s=document.createElement('style');s.textContent=`@keyframes e{0%{transform:translate(0,0)scale(0);opacity:1}100%{transform:translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)scale(1);opacity:0}}`;document.head.appendChild(s);exp.appendChild(h)}setTimeout(()=>exp.style.display='none',2000)}
+no1.addEventListener('mouseover',function(){this.style.position='fixed';this.style.left=Math.max(50,Math.floor(Math.random()*(window.innerWidth-this.offsetWidth-50)))+'px';this.style.top=Math.max(50,Math.floor(Math.random()*(window.innerHeight-this.offsetHeight-50)))+'px'});
+yes1.addEventListener('click',function(){ov.classList.add('active');explode();setTimeout(()=>{ov.classList.remove('active');step1.classList.remove('active');step2.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})},2000)});
+yes2.addEventListener('click',function(){ov.querySelector('.cursive').textContent='My Beautiful Karma!';ov.classList.add('active');setTimeout(()=>{ov.classList.remove('active');step2.classList.remove('active');step3.classList.add('active');roses();window.scrollTo({top:0,behavior:'smooth'})},2000)});
+yes3.addEventListener('click',function(){ov.querySelector('.cursive').textContent='My Love Letter to You';ov.querySelector('.icon').innerHTML='💌';ov.classList.add('active');setTimeout(()=>{ov.classList.remove('active');step3.classList.remove('active');step4.classList.add('active');audio.play().catch(e=>console.log(e));music.innerHTML='<i class="fas fa-pause"></i>';window.scrollTo({top:0,behavior:'smooth'})},2000)});
+music.addEventListener('click',function(){if(playing){audio.pause();this.innerHTML='<i class="fas fa-music"></i>'}else{audio.play().catch(e=>console.log(e));this.innerHTML='<i class="fas fa-pause"></i>'}playing=!playing});
+document.addEventListener('click',function(){if(!playing){audio.play().catch(e=>console.log(e));playing=1;music.innerHTML='<i class="fas fa-pause"></i>'}},{once:true});
+hearts();
+</script>
+</body>
+</html>
